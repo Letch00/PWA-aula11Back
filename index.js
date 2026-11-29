@@ -23,6 +23,8 @@ const allowedOrigins = [
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 
+console.log('MONGO_URI defined?', Boolean(process.env.MONGO_URI));
+console.log('MONGO_URI starts with:', (process.env.MONGO_URI || '').slice(0, 30));
 
 mongoose
   .connect(config.db)
