@@ -40,6 +40,14 @@ app.get('/health', (req, res) => res.json({ ok: true }));
 app.use(router.init(io));
 app.use('/images', express.static(path.join(__dirname, 'images')))
 
+const cors = require('cors');
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  process.env.NODE_ENV !== 'production' ? process.env.LOCAL_FRONTEND_URL : null,
+].filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
+
 server.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}`);
 });
