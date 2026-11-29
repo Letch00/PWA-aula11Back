@@ -32,7 +32,7 @@ mongoose
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: "http://*:*",
+    origin: allowedOrigins,
   },
 });
 
