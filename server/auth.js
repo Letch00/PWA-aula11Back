@@ -45,11 +45,10 @@ function AuthRouter() {
         res.status(200);
         res.send(response);
       })
-      .catch((err) => {
-        console.log(err);
-        res.status(500);
-        res.send(err);
-      });
+.catch((err) => {
+  console.log("LOGIN ERROR:", err);
+  res.status(500).send({ message: err?.message || String(err) });
+});
   });
 
   router.use(cookieParser()); // Adicionar esta verificação
@@ -58,6 +57,8 @@ function AuthRouter() {
   router.route("/logout").get(function (req, res, next) {
     // The httpOnly: true setting means that the cookie can’t be read using JavaScript but can still be sent back to the server in HTTP requests
     // MaxAge : It allows us to invalidate the cookie
+    
+    //ESTAVA ASSIM ANTES DE DAR ERRO FORBIDDb vEN res.cookie("token", req.cookies.token, { httpOnly: true, maxAge: 0 });
     res.cookie("token", req.cookies.token, { httpOnly: true, secure: true, sameSite: "none", maxAge: 0 });
 
     res.status(200);
