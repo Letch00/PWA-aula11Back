@@ -139,10 +139,11 @@ function UserService(UserModel) {
 
   function findUser({ name, password, isQrCode }) {
     return new Promise(function (resolve, reject) {
-      UserModel.findOne({ name }, function (err, user) {
-        if (err) reject(err);
-        //object of all users
-
+UserModel.findOne({ name }, function (err, user) {
+  console.log("LOGIN name recebido:", name);
+  console.log("BD em uso:", UserModel.db.name);
+  UserModel.countDocuments().then((n) => console.log("Nº de users nesta BD:", n));
+  if (err) reject(err);
         if (!user) {
           reject("This data is wrong");
         }
